@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>POS Master Pro 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fixed the FontAwesome Link -->
+    <link rel="stylesheet" href="cdnjs.cloudflare.com">
+    <style>
+        .modal-active { display: flex !important; animation: fadeIn 0.2s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .nav-link { @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all cursor-pointer text-slate-400 hover:bg-slate-800 hover:text-white; }
+        .nav-link.active { @apply bg-blue-600 text-white shadow-lg shadow-blue-900/20; }
+        /* Professional Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-slate-200 h-screen flex overflow-hidden font-sans">
+
+<!-- SIDEBAR -->
+<aside class="w-72 bg-[#1e293b] border-r border-slate-800 p-6 flex flex-col">
+ <div class="flex items-center gap-3 mb-10 px-2">
+    <div class="bg-gradient-to-br from-blue-500 to-indigo-600 p-2.5 rounded-2xl text-white shadow-xl shadow-blue-500/20">
+        <!-- آیکون Terminal -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h5"/>
+        </svg>
+    </div>
+    <h1 class="text-xl font-bold tracking-tight text-white">
+        Master
+        <span class="text-blue-500">POS</span>
+        <!-- اضافه کردن یک آیکون کوچک کنار POS -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="inline h-4 w-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M10 1L3 19h14L10 1z"/>
+        </svg>
+    </h1>
+</div>
+
+    
+<nav class="space-y-3 flex-1 px-2" id="navMenu">
+   <!-- Products -->
+<div onclick="switchTab('products', this)" class="nav-link active group flex items-center gap-3 px-4 py-3.5 rounded-2xl cursor-pointer transition-all duration-300 hover:bg-blue-600/10 hover:text-blue-400">
+    <!-- آیکون SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M3 12h18M3 17h18"/>
+    </svg>
+    <span class="font-bold tracking-wide uppercase text-xs">Products</span>
+</div>
+
+<!-- Purchases -->
+<div onclick="switchTab('purchases', this)" class="nav-link group flex items-center gap-3 px-4 py-3.5 rounded-2xl cursor-pointer transition-all duration-300 hover:bg-blue-600/10 hover:text-blue-400">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 7h13l-1.5-7M7 13h10"/>
+    </svg>
+    <span class="font-bold tracking-wide uppercase text-xs">Purchases</span>
+</div>
+
+<!-- Adjustments -->
+<div onclick="switchTab('adjustments', this)" class="nav-link group flex items-center gap-3 px-4 py-3.5 rounded-2xl cursor-pointer transition-all duration-300 hover:bg-blue-600/10 hover:text-blue-400">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3"/>
+    </svg>
+    <span class="font-bold tracking-wide uppercase text-xs">Adjustments</span>
+</div>
+
+<!-- Quotations -->
+<div onclick="switchTab('quotations', this)" class="nav-link group flex items-center gap-3 px-4 py-3.5 rounded-2xl cursor-pointer transition-all duration-300 hover:bg-blue-600/10 hover:text-blue-400">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-4H5v4H9zM9 7V3H5v4h4zm6 0V3h4v4h-4zm0 10v-4h4v4h-4z"/>
+    </svg>
+    <span class="font-bold tracking-wide uppercase text-xs">Quotations</span>
+</div>
+
+</nav>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="flex-1 flex flex-col overflow-hidden">
+    <header class="p-8 flex justify-between items-center border-b border-slate-800 bg-[#0f172a]/80 backdrop-blur-md sticky top-0 z-10">
+        <div>
+            <h2 id="viewTitle" class="text-3xl font-bold text-white mb-1">Products</h2>
+            <p class="text-slate-500 text-sm">Real-time store management system</p>
+        </div>
+       <button onclick="openForm('add')" 
+    class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-2 shadow-lg shadow-blue-600/20">
+    
+    <!-- آیکون + با SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+    </svg>
+    
+    Add New
+</button>
+
+    </header>
+
+    <div class="p-8 flex-1 overflow-auto">
+        <div class="bg-[#1e293b] rounded-3xl border border-slate-800 shadow-2xl overflow-hidden">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-800/50 text-slate-400 text-xs font-black uppercase tracking-widest">
+                    <tr id="tableHeader"></tr>
+                </thead>
+                <tbody id="dataTable" class="divide-y divide-slate-800">
+                    <!-- Data injected here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<!-- UNIVERSAL FORM MODAL (Add, Edit, View) -->
+<div id="formModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-50">
+    <div class="bg-[#1e293b] border border-slate-700 w-full max-w-md rounded-3xl p-8 shadow-2xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 id="modalTitle" class="text-xl font-bold text-white uppercase tracking-tight">Form</h3>
+            <button onclick="closeModal()" class="text-slate-500 hover:text-white text-2xl transition-colors">&times;</button>
+        </div>
+        <form id="dynamicForm" class="space-y-4">
+            <!-- Inputs injected here -->
+        </form>
+        <div class="mt-8 flex gap-3" id="modalActions">
+            <button onclick="closeModal()" class="flex-1 py-3 text-slate-400 font-bold hover:text-white transition">Cancel</button>
+            <button id="submitBtn" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-2xl font-bold shadow-lg shadow-blue-600/20 transition">Save Entry</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentTab = 'products';
+let editingId = null;
+
+const config = {
+    products: { fields: ['name', 'price', 'code'], headers: ['Product Name', 'Price', 'Code'] },
+    purchases: { fields: ['product', 'quantity'], headers: ['Item', 'Qty'] },
+    adjustments: { fields: ['product', 'qty', 'reason'], headers: ['Item', 'Change', 'Reason'] },
+    quotations: { fields: ['client', 'product', 'price'], headers: ['Client', 'Product', 'Total'] }
+};
+
+async function fetchItems(coll) {
+    try {
+        const res = await fetch(`/api/${coll}`);
+        const data = await res.json();
+        renderTable(coll, data);
+    } catch (err) {
+        console.error("Fetch error:", err);
+    }
+}
+
+function renderTable(coll, data) {
+    const headerRow = document.getElementById('tableHeader');
+    headerRow.innerHTML = config[coll].headers.map(h => `<th class="p-6">${h}</th>`).join('') + '<th class="p-6 text-right">Actions</th>';
+
+    const tbody = document.getElementById('dataTable');
+    if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-20 text-center text-slate-500">No records found.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = data.map(item => `
+        <tr class="hover:bg-slate-800/30 transition-colors border-b border-slate-800/50">
+            ${config[coll].fields.map(f => `<td class="p-6 text-slate-300 font-medium">${item[f] || '-'}</td>`).join('')}
+          <td class="p-6">
+    <div class="flex justify-end gap-3">
+      <!-- VIEW -->
+<button onclick='openForm("view", ${JSON.stringify(item)})' class="flex items-center gap-2 px-4 h-10 rounded-xl bg-blue-500/10 text-blue-400 hover:bg-blue-600 hover:text-white transition-all text-xs font-bold" title="View">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7c-1.274 4.057-5.065 7-9.542 7s-8.268-2.943-9.542-7z"/>
+    </svg>
+    <span>VIEW</span>
+</button>
+
+<!-- EDIT -->
+<button onclick='openForm("edit", ${JSON.stringify(item)})' class="flex items-center gap-2 px-4 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 hover:bg-emerald-600 hover:text-white transition-all text-xs font-bold" title="Edit">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5h6M5 11l2 2 6-6"/>
+    </svg>
+    <span>EDIT</span>
+</button>
+
+<!-- DELETE -->
+<button onclick="deleteCard(this, '${coll}', '${item._id}')" class="flex items-center justify-center gap-2 px-4 h-10 rounded-xl bg-rose-500/10 text-rose-500 hover:bg-rose-600 hover:text-white transition-all font-semibold text-sm shadow-sm hover:shadow-md" title="Delete">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+    <span>DELETE</span>
+</button>
+
+
+
+    </div>
+</td>
+
+        </tr>
+    `).join('');
+}
+
+function openForm(mode, item = null) {
+    const modal = document.getElementById('formModal');
+    const form = document.getElementById('dynamicForm');
+    const title = document.getElementById('modalTitle');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    editingId = (mode === 'edit') ? item._id : null;
+    
+    // Set Title
+    if(mode === 'view') title.innerText = `View Details`;
+    else if(mode === 'edit') title.innerText = `Edit ${currentTab.slice(0,-1)}`;
+    else title.innerText = `Add New ${currentTab.slice(0,-1)}`;
+
+    // Build Inputs
+    form.innerHTML = config[currentTab].fields.map(f => `
+        <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-2 ml-1">${f.replace('_', ' ')}</label>
+            <input name="${f}" value="${item ? item[f] : ''}" 
+                ${mode === 'view' ? 'disabled' : ''} 
+                class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3 text-white focus:ring-2 focus:ring-blue-600 outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+        </div>
+    `).join('');
+
+    // Hide save button if only viewing
+    submitBtn.style.display = (mode === 'view') ? 'none' : 'block';
+    submitBtn.onclick = () => saveEntry();
+
+    modal.classList.add('modal-active');
+}
+
+async function saveEntry() {
+    const formData = new FormData(document.getElementById('dynamicForm'));
+    const data = Object.fromEntries(formData.entries());
+    
+    const method = editingId ? 'PUT' : 'POST';
+    if(editingId) data._id = editingId;
+
+    await fetch(`/api/${currentTab}`, { 
+        method, 
+        headers: {'Content-Type': 'application/json'}, 
+        body: JSON.stringify(data) 
+    });
+    
+    closeModal();
+    fetchItems(currentTab);
+}
+
+async function deleteCard(btn, coll, id) {
+    if(!confirm("Are you sure? This action cannot be undone.")) return;
+
+    try {
+        // Delete from server
+        await fetch(`/api/${coll}/${id}`, {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' }
+        });
+
+        // Remove the row with animation
+        const row = btn.closest('tr');
+        if(row){
+            row.style.transition = "all 0.3s ease";
+            row.style.opacity = 0;
+            row.style.transform = "scale(0.95)";
+            setTimeout(() => row.remove(), 300);
+        }
+    } catch(err){
+        console.error("Failed to delete:", err);
+        alert("Error deleting item!");
+    }
+}
+
+
+function switchTab(tab, el) {
+    currentTab = tab;
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('viewTitle').innerText = tab.charAt(0).toUpperCase() + tab.slice(1);
+    fetchItems(tab);
+}
+
+function closeModal() { 
+    document.getElementById('formModal').classList.remove('modal-active');
+    editingId = null;
+}
+
+window.onload = () => fetchItems('products');
+</script>
+</body>
+</html>
